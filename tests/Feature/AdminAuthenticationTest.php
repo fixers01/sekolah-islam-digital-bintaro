@@ -26,12 +26,18 @@ class AdminAuthenticationTest extends TestCase
             ->assertSee('Gunakan email dan kata sandi admin yang sudah dibuat.');
     }
 
-    public function test_public_navigation_links_to_admin_login(): void
+    public function test_public_navigation_collapses_on_mobile_and_admin_login_is_in_the_footer(): void
     {
-        $this->get(route('beranda'))
-            ->assertOk()
-            ->assertSee(route('admin.login'), false)
-            ->assertSee('Login Admin');
+        $response = $this->get(route('beranda'))->assertOk();
+        $html = $response->getContent();
+        $footerPosition = strpos($html, '<footer');
+
+        $this->assertNotFalse($footerPosition);
+        $this->assertStringContainsString('data-bs-toggle="collapse"', $html);
+        $this->assertStringContainsString('id="publicNavbar"', $html);
+        $this->assertStringNotContainsString(route('admin.login'), substr($html, 0, $footerPosition));
+        $this->assertStringContainsString(route('admin.login'), substr($html, $footerPosition));
+        $this->assertStringContainsString('Login Admin', $html);
     }
 
     public function test_authenticated_admin_can_view_the_dashboard(): void
