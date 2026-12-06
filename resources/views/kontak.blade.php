@@ -17,6 +17,7 @@
         </div>
         <div class="col-md-6">
             <h4>Kirim Pesan</h4>
+            <p class="text-muted">Pesan Anda akan masuk ke inbox admin sekolah.</p>
             @if (session('status'))
                 <div class="alert alert-success mt-3" role="status">{{ session('status') }}</div>
             @endif

@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Mail\ContactMessage;
+use App\Models\ContactMessage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
 
 class ContactController extends Controller
 {
@@ -17,12 +16,8 @@ class ContactController extends Controller
             'message' => ['required', 'string', 'max:5000'],
         ]);
 
-        Mail::to('info@sidb.sch.id')->send(new ContactMessage(
-            senderName: $validated['name'],
-            senderEmail: $validated['email'],
-            messageBody: $validated['message'],
-        ));
+        ContactMessage::query()->create($validated);
 
-        return redirect()->route('kontak')->with('status', 'Pesan berhasil dikirim.');
+        return redirect()->route('kontak')->with('status', 'Pesan berhasil dikirim dan masuk ke inbox admin.');
     }
 }
