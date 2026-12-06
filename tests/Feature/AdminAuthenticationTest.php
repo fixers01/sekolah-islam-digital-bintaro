@@ -23,6 +23,7 @@ class AdminAuthenticationTest extends TestCase
         $this->get(route('admin.login'))
             ->assertOk()
             ->assertSee('Login Administrator')
+            ->assertSee(asset('favicon.png'), false)
             ->assertSee('Gunakan email dan kata sandi admin yang sudah dibuat.');
     }
 
@@ -35,6 +36,7 @@ class AdminAuthenticationTest extends TestCase
         $this->assertNotFalse($footerPosition);
         $this->assertStringContainsString('data-bs-toggle="collapse"', $html);
         $this->assertStringContainsString('id="publicNavbar"', $html);
+        $this->assertStringContainsString(asset('favicon.png'), $html);
         $this->assertStringNotContainsString(route('admin.login'), substr($html, 0, $footerPosition));
         $this->assertStringContainsString(route('admin.login'), substr($html, $footerPosition));
         $this->assertStringContainsString('Login Admin', $html);
@@ -47,6 +49,7 @@ class AdminAuthenticationTest extends TestCase
         $this->withSession(['admin_id' => $admin->id])
             ->get(route('admin.dashboard'))
             ->assertOk()
+            ->assertSee(asset('favicon.png'), false)
             ->assertSee('Total Program')
             ->assertSee('Kelola Berita');
     }
