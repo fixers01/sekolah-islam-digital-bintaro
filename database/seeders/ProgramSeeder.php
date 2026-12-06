@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 
 class ProgramSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
         $programs = [
             [
@@ -93,7 +93,10 @@ class ProgramSeeder extends Seeder
         ];
 
         foreach ($programs as $program) {
-            Program::create($program);
+            Program::query()->updateOrCreate(
+                ['nama_program' => $program['nama_program']],
+                $program,
+            );
         }
     }
 }
