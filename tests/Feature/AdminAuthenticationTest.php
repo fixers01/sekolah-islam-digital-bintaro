@@ -22,7 +22,8 @@ class AdminAuthenticationTest extends TestCase
     {
         $this->get(route('admin.login'))
             ->assertOk()
-            ->assertSee('Login Administrator');
+            ->assertSee('Login Administrator')
+            ->assertSee('Gunakan email dan kata sandi admin yang sudah dibuat.');
     }
 
     public function test_public_navigation_links_to_admin_login(): void

@@ -12,11 +12,12 @@
             <div class="card-body p-4 p-md-5">
                 <h1 class="h3 fw-bold mb-2">Login Administrator</h1>
                 <p class="text-muted mb-4">Masuk untuk mengelola website sekolah.</p>
+                <p class="small text-muted">Gunakan email dan kata sandi admin yang sudah dibuat. Untuk akses, hubungi pengelola sekolah.</p>
                 <form method="POST" action="{{ route('admin.login.store') }}">
                     @csrf
                     <div class="mb-3">
                         <label class="form-label" for="email">Email</label>
-                        <input class="form-control @error('email') is-invalid @enderror" id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="username" required autofocus>
+                        <input class="form-control @error('email') is-invalid @enderror" id="email" name="email" type="email" value="{{ old('email') }}" placeholder="email@example.com" autocomplete="username" required autofocus>
                         @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
                     <div class="mb-4">
