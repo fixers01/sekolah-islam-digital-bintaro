@@ -13,6 +13,8 @@ use App\Models\Article;
 use App\Models\SiteProfile;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 Route::get('/', function () {
     return view('beranda', [
@@ -38,6 +40,13 @@ Route::get('/program-detail/{program}', [ProgramController::class, 'show'])->nam
 Route::get('/program', [ProgramController::class, 'index'])->name('program');
 Route::get('/berita', [NewsController::class, 'index'])->name('berita.index');
 Route::get('/berita/{article:slug}', [NewsController::class, 'show'])->name('berita.show');
+Route::get('/media/{path}', function (string $path): StreamedResponse {
+    $disk = Storage::disk('public');
+
+    abort_unless($disk->exists($path), 404);
+
+    return $disk->response($path);
+})->where('path', '.*')->name('media.show');
 
 Route::get('/kontak', function () {
     return view('kontak');

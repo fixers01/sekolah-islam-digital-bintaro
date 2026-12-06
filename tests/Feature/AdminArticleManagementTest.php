@@ -56,6 +56,41 @@ class AdminArticleManagementTest extends TestCase
             ->assertDontSee('<script>alert("xss")</script>', false);
     }
 
+    public function test_public_article_images_use_relative_urls_and_stream_from_storage(): void
+    {
+        $imagePath = 'article_images/school-logo.png';
+        $imageContents = file_get_contents(public_path('program/logo.png'));
+
+        $article = Article::query()->create([
+            'judul' => 'Kegiatan Sekolah',
+            'slug' => 'kegiatan-sekolah',
+            'ringkasan' => 'Kabar terbaru dari sekolah.',
+            'konten' => 'Kegiatan sekolah berlangsung dengan baik.',
+            'gambar' => $imagePath,
+            'status' => 'published',
+            'published_at' => now(),
+        ]);
+
+        $this->get('/berita/'.$article->slug)
+            ->assertOk()
+            ->assertSee('src="/media/'.$imagePath.'"', false);
+
+        Storage::fake('public');
+        Storage::disk('public')->put($imagePath, $imageContents);
+
+        $this->get('/media/'.$imagePath)
+            ->assertOk()
+            ->assertHeader('Content-Type', 'image/png')
+            ->assertStreamedContent($imageContents);
+    }
+
+    public function test_public_media_route_returns_not_found_for_missing_files(): void
+    {
+        Storage::fake('public');
+
+        $this->get('/media/article_images/missing.png')->assertNotFound();
+    }
+
     public function test_draft_articles_are_not_visible_to_public(): void
     {
         $article = Article::query()->create([

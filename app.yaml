@@ -26,7 +26,5 @@ locality:
 volumes:
   - name: uploads
     mount: /app/storage/app/public
-  - name: uploads
-    mount: /app/public/storage
 
 
