@@ -20,6 +20,7 @@
                     <li class="nav-item"><a class="nav-link px-1 px-sm-2 text-nowrap {{ request()->routeIs('program') ? 'active' : '' }}" href="{{ route('program') }}" @if(request()->routeIs('program')) aria-current="page" @endif>Program</a></li>
                     <li class="nav-item"><a class="nav-link px-1 px-sm-2 text-nowrap {{ request()->routeIs('berita.*') ? 'active' : '' }}" href="{{ route('berita.index') }}" @if(request()->routeIs('berita.*')) aria-current="page" @endif>Berita</a></li>
                     <li class="nav-item"><a class="nav-link px-1 px-sm-2 text-nowrap {{ request()->routeIs('kontak') ? 'active' : '' }}" href="{{ route('kontak') }}" @if(request()->routeIs('kontak')) aria-current="page" @endif>Kontak</a></li>
+                    <li class="nav-item ms-1"><a class="btn btn-outline-light btn-sm text-nowrap" href="{{ route('admin.login') }}" aria-label="Login Admin">Login Admin</a></li>
                 </ul>
             </div>
         </div>

@@ -25,6 +25,14 @@ class AdminAuthenticationTest extends TestCase
             ->assertSee('Login Administrator');
     }
 
+    public function test_public_navigation_links_to_admin_login(): void
+    {
+        $this->get(route('beranda'))
+            ->assertOk()
+            ->assertSee(route('admin.login'), false)
+            ->assertSee('Login Admin');
+    }
+
     public function test_authenticated_admin_can_view_the_dashboard(): void
     {
         $admin = User::factory()->create();
