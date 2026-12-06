@@ -26,6 +26,7 @@
             <aside class="col-lg-3">
                 <nav class="list-group shadow-sm">
                     <a class="list-group-item list-group-item-action {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}">Dashboard</a>
+                    <a class="list-group-item list-group-item-action {{ request()->routeIs('admin.contact-messages.*') ? 'active' : '' }}" href="{{ route('admin.contact-messages.index') }}">Pesan Masuk</a>
                     <a class="list-group-item list-group-item-action {{ request()->routeIs('admin.articles.*') ? 'active' : '' }}" href="{{ route('admin.articles.index') }}">Berita</a>
                     <a class="list-group-item list-group-item-action {{ request()->routeIs('admin.programs.*') ? 'active' : '' }}" href="{{ route('admin.programs.index') }}">Program</a>
                     <a class="list-group-item list-group-item-action {{ request()->routeIs('admin.profile.*') ? 'active' : '' }}" href="{{ route('admin.profile.edit') }}">Profil Sekolah</a>

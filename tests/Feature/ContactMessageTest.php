@@ -2,16 +2,15 @@
 
 namespace Tests\Feature;
 
-use App\Mail\ContactMessage;
-use Illuminate\Support\Facades\Mail;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ContactMessageTest extends TestCase
 {
-    public function test_contact_message_is_sent_to_the_school(): void
-    {
-        Mail::fake();
+    use RefreshDatabase;
 
+    public function test_contact_message_is_saved_to_the_admin_inbox(): void
+    {
         $response = $this->from(route('kontak'))->post(route('kontak.send'), [
             'name' => 'Siti Aminah',
             'email' => 'siti@example.com',
@@ -19,23 +18,20 @@ class ContactMessageTest extends TestCase
         ]);
 
         $response->assertRedirect(route('kontak'));
-        $response->assertSessionHas('status', 'Pesan berhasil dikirim.');
-
-        Mail::assertSent(ContactMessage::class, function (ContactMessage $mail): bool {
-            return $mail->hasTo('info@sidb.sch.id')
-                && $mail->hasReplyTo('siti@example.com')
-                && $mail->hasSubject('Pesan dari website SIDB');
-        });
+        $response->assertSessionHas('status', 'Pesan berhasil dikirim dan masuk ke inbox admin.');
+        $this->assertDatabaseHas('contact_messages', [
+            'name' => 'Siti Aminah',
+            'email' => 'siti@example.com',
+            'message' => 'Saya ingin mengetahui informasi pendaftaran.',
+        ]);
     }
 
     public function test_contact_message_requires_all_fields(): void
     {
-        Mail::fake();
-
         $response = $this->from(route('kontak'))->post(route('kontak.send'), []);
 
         $response->assertRedirect(route('kontak'));
         $response->assertSessionHasErrors(['name', 'email', 'message']);
-        Mail::assertNothingOutgoing();
+        $this->assertDatabaseCount('contact_messages', 0);
     }
 }

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminArticleController;
+use App\Http\Controllers\Admin\AdminContactMessageController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminLoginController;
 use App\Http\Controllers\Admin\AdminProgramController;
@@ -52,7 +53,9 @@ Route::get('/kontak', function () {
     return view('kontak');
 })->name('kontak');
 
-Route::post('/kontak', [ContactController::class, 'store'])->name('kontak.send');
+Route::post('/kontak', [ContactController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('kontak.send');
 
 Route::get('/admin/login', [AdminLoginController::class, 'create'])->name('admin.login');
 Route::post('/admin/login', [AdminLoginController::class, 'store'])
@@ -64,6 +67,7 @@ Route::post('/admin/logout', [AdminLoginController::class, 'destroy'])
 
 Route::prefix('admin')->name('admin.')->middleware('admin')->group(function (): void {
     Route::get('/', AdminDashboardController::class)->name('dashboard');
+    Route::get('/contact-messages', [AdminContactMessageController::class, 'index'])->name('contact-messages.index');
     Route::get('/reports/programs', AdminProgramReportController::class)->name('reports.programs');
     Route::resource('programs', AdminProgramController::class)->except(['show']);
     Route::resource('articles', AdminArticleController::class)->except(['show']);
