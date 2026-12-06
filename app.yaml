@@ -3,6 +3,8 @@ owner: fixers01
 name: sekolah-islam-digital-bintaro
 package: .
 
+build:
+  command: "composer install --no-dev --optimize-autoloader"
 env:
   APP_ENV: production
   DB_DATABASE: ${DB_NAME}
