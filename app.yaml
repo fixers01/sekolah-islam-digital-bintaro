@@ -27,3 +27,6 @@ volumes:
     mount: /app/storage/app/public
   - name: uploads
     mount: /app/public/storage
+
+env:
+  DB_DATABASE: ${DB_NAME}
