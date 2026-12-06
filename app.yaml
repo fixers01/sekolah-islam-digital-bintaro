@@ -5,6 +5,7 @@ package: .
 
 env:
   APP_ENV: production
+  DB_DATABASE: ${DB_NAME}
   APP_DEBUG: "false"
   APP_URL: https://sekolah-islam-digital-bintaro-fixers01.wasmer.app
   DB_CONNECTION: mysql
@@ -28,5 +29,4 @@ volumes:
   - name: uploads
     mount: /app/public/storage
 
-env:
-  DB_DATABASE: ${DB_NAME}
+
